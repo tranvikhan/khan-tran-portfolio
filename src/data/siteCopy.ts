@@ -153,6 +153,38 @@ export function displayRole(role: string, locale: Locale) {
 }
 
 export const projectCopy: Record<string, Record<Locale, ProjectCopy>> = {
+  lamom: {
+    en: {
+      category: "Pregnancy companion · iOS",
+      summary: "A calm, private companion for every week of pregnancy, with AI that shows its sources.",
+      overview: "LaMom is a free, ad-free iPhone app for expectant mothers in Vietnam. It explains how the baby is growing each week and keeps weight, symptoms, appointments, and diary entries in one private place. Mothers can set gentle reminders, scan the text on an ultrasound report, and ask LaMom AI a question and see where the answer comes from.",
+      features: ["Week-by-week baby and mother guidance", "AI answers with cited sources", "Ultrasound report text scanning", "Reminders and a private pregnancy record"],
+      galleryNote: "The product website and App Store screens. The app is in Vietnamese, and all data shown is sample content.",
+      story: {
+        challengeTitle: "The problem",
+        challenge: "Pregnancy information is scattered across search results, paper reports, and advice from many people. A mother has to work out what to trust, remember what comes next, and keep her records together, often in short moments between everything else.",
+        systemTitle: "One week at a time",
+        system: "I organized LaMom around the current week: what is changing for the baby, what the mother may notice, and what is coming up. Soft 3D illustrations and plain Vietnamese keep the tone warm. Reminders can be skipped without guilt, and measurements are never scored as good or bad.",
+        assistantTitle: "AI that knows its limits",
+        assistant: "LaMom AI answers health questions with citations and does not diagnose or replace a doctor. When it reads a report, nothing is saved until the mother checks and confirms it. She also chooses which parts of her record the AI can read.",
+      },
+    },
+    vi: {
+      category: "Đồng hành thai kỳ · iOS",
+      summary: "Người bạn đồng hành nhẹ nhàng, riêng tư qua từng tuần thai, với AI luôn dẫn nguồn.",
+      overview: "LaMom là ứng dụng iPhone miễn phí, không quảng cáo dành cho mẹ bầu Việt Nam. Ứng dụng giúp mẹ hiểu bé lớn lên từng tuần, đồng thời giữ cân nặng, triệu chứng, lịch khám và nhật ký ở một nơi riêng tư. Mẹ có thể đặt nhắc nhở nhẹ nhàng, quét chữ trên phiếu siêu âm, hỏi LaMom AI và xem câu trả lời đến từ nguồn nào.",
+      features: ["Thông tin về bé và mẹ theo từng tuần", "AI trả lời có nguồn trích dẫn", "Quét chữ trên phiếu siêu âm", "Nhắc nhở và hồ sơ thai kỳ riêng tư"],
+      galleryNote: "Hình ảnh từ website sản phẩm và App Store. Toàn bộ dữ liệu hiển thị là nội dung mẫu.",
+      story: {
+        challengeTitle: "Bài toán",
+        challenge: "Thông tin thai kỳ nằm rải rác trong kết quả tìm kiếm, phiếu khám giấy và lời khuyên từ nhiều người. Mẹ phải tự tìm điều đáng tin, nhớ việc sắp tới và gom hồ sơ lại, thường chỉ trong những khoảng thời gian ngắn giữa bao việc khác.",
+        systemTitle: "Từng tuần một",
+        system: "Tôi thiết kế LaMom xoay quanh tuần thai hiện tại: bé đang thay đổi ra sao, mẹ có thể gặp điều gì và việc gì sắp đến. Hình minh họa 3D mềm mại cùng tiếng Việt gần gũi giữ cảm giác ấm áp. Mẹ có thể bỏ qua nhắc nhở mà không bị trách, và ứng dụng không chấm điểm các chỉ số là tốt hay xấu.",
+        assistantTitle: "AI biết giới hạn của mình",
+        assistant: "LaMom AI trả lời câu hỏi sức khỏe kèm nguồn trích dẫn, không chẩn đoán và không thay thế bác sĩ. Khi đọc phiếu, ứng dụng chỉ lưu sau khi mẹ kiểm tra và xác nhận. Mẹ cũng tự chọn phần hồ sơ nào AI được đọc.",
+      },
+    },
+  },
   lensan: {
     en: {
       category: "Sports platform · Web & mobile",

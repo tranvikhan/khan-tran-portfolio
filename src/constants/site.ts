@@ -1,6 +1,6 @@
 export const siteUrl = "https://khan.io.vn";
 export const siteName = "Khan Trần";
-export const siteLastUpdated = "2026-11-01";
+export const siteLastUpdated = "2026-12-24";
 export const personId = `${siteUrl}/#person`;
 export const websiteId = `${siteUrl}/#website`;
 

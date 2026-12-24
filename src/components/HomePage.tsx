@@ -9,7 +9,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { useSitePreferences } from "@/components/SitePreferences";
 import { HeroPortrait } from "@/components/HeroPortrait";
-import { LensanShowcase } from "@/components/LensanShowcase";
+import { ProductShowcase, hasShowcase } from "@/components/ProductShowcase";
 import { copy, projectCopy, skillGroups } from "@/data/siteCopy";
 import { projects } from "@/data/data";
 import { localePath, personId, siteUrl, toJsonLd, websiteId } from "@/constants/site";
@@ -141,14 +141,14 @@ export function HomePage() {
         <div className="project-grid" id="project-grid">
           {projectList.map((project, index) => {
             const content = projectCopy[project.id][locale];
-            const featured = project.id === "lensan";
+            const featured = hasShowcase(project.id);
             const secondFeature = project.id === "lati-coffee";
             const showcase = project.id === "ptn-sport" || project.id === "easy-vocabulary";
             const hasCover = featured || secondFeature || showcase;
             return (
-              <Link className={`project-tile${featured ? " project-tile--featured" : ""}${secondFeature ? " project-tile--second-feature" : ""}${showcase ? " project-tile--showcase" : ""}${project.id === "small-gift" ? " project-tile--last" : ""}`} href={localePath(locale, `/projects/${project.id}`)} key={project.id} aria-label={`${t.work.view}: ${project.name}`} data-reveal>
+              <Link className={`project-tile${featured ? ` project-tile--featured project-tile--${project.id}` : ""}${secondFeature ? " project-tile--second-feature" : ""}${showcase ? " project-tile--showcase" : ""}${project.id === "small-gift" ? " project-tile--last" : ""}`} href={localePath(locale, `/projects/${project.id}`)} key={project.id} aria-label={`${t.work.view}: ${project.name}`} data-reveal>
                 <div className="project-tile__visual">
-                  <div className="project-tile__image">{featured ? <LensanShowcase locale={locale} decorative /> : <Image src={project.cardImage ?? project.thumbnail} alt="" fill sizes={secondFeature ? "(max-width: 1050px) 100vw, 70vw" : "(max-width: 1050px) 100vw, 50vw"} />}</div>
+                  <div className="project-tile__image">{featured ? <ProductShowcase projectId={project.id} locale={locale} decorative /> : <Image src={project.cardImage ?? project.thumbnail} alt="" fill sizes={secondFeature ? "(max-width: 1050px) 100vw, 70vw" : "(max-width: 1050px) 100vw, 50vw"} />}</div>
                   {hasCover && <div className="project-tile__cover"><span>{String(index + 1).padStart(2, "0")} <span aria-hidden="true">──</span><br />{content.category}</span><strong>{project.id === "easy-vocabulary" ? "Easy Vocabulary" : project.name}</strong>{(featured || secondFeature) && <p>{content.summary}</p>}<ArrowUpRight size={24} aria-hidden="true" /></div>}
                 </div>
                 <div className="project-tile__meta"><span>{String(index + 1).padStart(2, "0")} / {content.category}</span><ArrowUpRight size={20} aria-hidden="true" /></div>

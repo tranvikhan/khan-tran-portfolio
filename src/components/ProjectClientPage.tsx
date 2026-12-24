@@ -9,7 +9,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { useSitePreferences } from "@/components/SitePreferences";
-import { LensanShowcase } from "@/components/LensanShowcase";
+import { ProductShowcase, hasShowcase } from "@/components/ProductShowcase";
 import { copy, displayRole, projectCopy } from "@/data/siteCopy";
 import { projects } from "@/data/data";
 import { localePath } from "@/constants/site";
@@ -55,7 +55,7 @@ export function ProjectClientPage() {
           <Link href={`${localePath(locale, "/")}#work`} className="case-back"><ArrowLeft size={18} aria-hidden="true" />{t.back}</Link>
           <div className="case-hero__headline"><p>{content.category}</p><h1 className="case-hero__title">{project.name}</h1></div>
           <p className="case-hero__summary">{content.summary}</p>
-          <div className="case-hero__image">{project.id === "lensan" ? <LensanShowcase locale={locale} priority /> : <Image src={project.thumbnail} alt={`${project.name} ${locale === "vi" ? "ảnh giới thiệu dự án" : "project preview"}`} fill priority sizes="100vw" />}</div>
+          <div className="case-hero__image">{hasShowcase(project.id) ? <ProductShowcase projectId={project.id} locale={locale} priority /> : <Image src={project.thumbnail} alt={`${project.name} ${locale === "vi" ? "ảnh giới thiệu dự án" : "project preview"}`} fill priority sizes="100vw" />}</div>
         </header>
 
         <section className="case-body page-gutter" aria-label={t.overview}>
@@ -68,18 +68,18 @@ export function ProjectClientPage() {
           </aside>
         </section>
 
-        {content.story && <section className={`case-story page-gutter${project.id === "lati-coffee" ? " case-story--lati" : ""}`} aria-label={locale === "vi" ? `Câu chuyện ${project.name}` : `The ${project.name} story`}>
+        {content.story && <section className={`case-story page-gutter${project.id === "lati-coffee" ? " case-story--lati" : ""}${project.id === "lamom" ? " case-story--lamom" : ""}`} aria-label={locale === "vi" ? `Câu chuyện ${project.name}` : `The ${project.name} story`}>
           <div className="case-story__row" data-case-reveal><h2>{content.story.challengeTitle}</h2><p>{content.story.challenge}</p></div>
           <div className="case-story__row" data-case-reveal><h2>{content.story.systemTitle}</h2><p>{content.story.system}</p></div>
           <div className="case-story__row" data-case-reveal><h2>{content.story.assistantTitle}</h2><p>{content.story.assistant}</p></div>
         </section>}
 
-        <section className="case-gallery page-gutter" aria-labelledby="gallery-title"><h2 id="gallery-title" data-case-reveal>{t.gallery}</h2>{content.galleryNote && <p className="case-gallery__note" data-case-reveal>{content.galleryNote}</p>}<div className={`case-gallery__grid${project.id === "lensan" ? " case-gallery__grid--lensan" : ""}${project.id === "lati-coffee" ? " case-gallery__grid--lati" : ""}${project.id === "ptn-sport" ? " case-gallery__grid--ptn" : ""}`}>{project.images.map((image, index) => {
+        <section className="case-gallery page-gutter" aria-labelledby="gallery-title"><h2 id="gallery-title" data-case-reveal>{t.gallery}</h2>{content.galleryNote && <p className="case-gallery__note" data-case-reveal>{content.galleryNote}</p>}<div className={`case-gallery__grid${project.id === "lamom" ? " case-gallery__grid--lamom" : ""}${project.id === "lensan" ? " case-gallery__grid--lensan" : ""}${project.id === "lati-coffee" ? " case-gallery__grid--lati" : ""}${project.id === "ptn-sport" ? " case-gallery__grid--ptn" : ""}`}>{project.images.map((image, index) => {
           const portraitPreview = (project.id === "lensan" && image.src.endsWith(".jpg")) || (project.id === "lati-coffee" && index > 0);
           const imageWidth = image.width ?? (portraitPreview ? project.id === "lati-coffee" ? 438 : 1320 : project.id === "lati-coffee" && index === 0 ? 2533 : project.id === "lensan" ? 1800 : 1200);
           const imageHeight = image.height ?? (portraitPreview ? project.id === "lati-coffee" ? 956 : 2868 : project.id === "lati-coffee" && index === 0 ? 1279 : project.id === "lensan" ? 1149 : 900);
-          const fullWidthPreview = index === 0 || (project.id === "ptn-sport" && index === 1);
-          const imageSizes = fullWidthPreview ? "(max-width: 1800px) 100vw, 1800px" : project.id === "lensan" ? "(max-width: 700px) 100vw, (max-width: 1050px) 50vw, 33vw" : project.id === "lati-coffee" ? "(max-width: 700px) 100vw, (max-width: 1050px) 50vw, 25vw" : "(max-width: 700px) 100vw, 50vw";
+          const fullWidthPreview = index === 0 || ((project.id === "ptn-sport" || project.id === "lamom") && index === 1);
+          const imageSizes = fullWidthPreview ? "(max-width: 1800px) 100vw, 1800px" : project.id === "lamom" ? "(max-width: 700px) 100vw, (max-width: 1050px) 50vw, 20vw" : project.id === "lensan" ? "(max-width: 700px) 100vw, (max-width: 1050px) 50vw, 33vw" : project.id === "lati-coffee" ? "(max-width: 700px) 100vw, (max-width: 1050px) 50vw, 25vw" : "(max-width: 700px) 100vw, 50vw";
           return <figure key={`${image.src}-${index}`} data-case-reveal><Image src={image.src} alt={(locale === "vi" ? image.altVi : image.alt) || image.alt || `${project.name} ${locale === "vi" ? "màn hình" : "screen"} ${index + 1}`} width={imageWidth} height={imageHeight} sizes={imageSizes} /><figcaption>{String(index + 1).padStart(2, "0")} / {project.name}</figcaption></figure>;
         })}</div></section>
 
